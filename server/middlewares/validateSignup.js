@@ -2,7 +2,6 @@
 /* eslint max-len: "off" */
 /* eslint linebreak-style: "off" */
 
-
 /**
  * This is a validation for user login
  * @constant
@@ -41,7 +40,7 @@ const validateSignup = (req, res, next) => {
   firstname = firstname && firstname.toString().trim();
   lastname = lastname && lastname.toString().trim();
   password = password && password.toString();
-  telephone = telephone && telephone.toString().trim();
+  telephone = telephone && telephone.toString().replace(/\s+/g, '');
 
   if (!email && !password) return next(signupError('Email and Password are required'));
 
@@ -59,14 +58,9 @@ const validateSignup = (req, res, next) => {
   if (!lastname) return next(signupError('lastname is required'));
   if (lastname && lastname.length < 3) return next(signupError('lastname must be minimum of 3 characters'));
   if (lastname && lastname.length > 20) return next(signupError('lastname must be maximum of 20 characters'));
-
-  if (!telephone) return next(signupError('telephone is required'));
-  if (isNaN(telephone)) {
-    const err = new Error('telephone number should not contain an alphabet');
-    err.statusCode = 400;
-    return next(err);
-  }
-  if (telephone && telephone.length > 10) return next(signupError('telephone number should not be greater than 10 characters'));
+  if (telephone && isNaN(telephone)) return next(signupError('telephone number should not contain an alphabet'));
+  if (telephone && telephone.length > 11) return next(signupError('telephone number should not be greater than 11 characters'));
+  if (telephone && telephone.length < 11) return next(signupError('invalid telephone number'));
 
   return next();
 };

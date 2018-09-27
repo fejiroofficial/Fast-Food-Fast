@@ -30,7 +30,9 @@ const cartError = (message) => {
  */
 
 const validateCart = (req, res, next) => {
-  const { foodId, quantity } = req.body;
+  let { foodId, quantity } = req.body;
+  foodId = foodId && foodId.toString().replace(/\s+/g, '');
+  quantity = quantity && quantity.toString().replace(/\s+/g, '');
 
   if (!foodId) return next(cartError('please select a food item on the menu'));
   if (!quantity) return next(cartError('please provide the quantity for item'));
